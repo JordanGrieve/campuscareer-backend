@@ -12,7 +12,7 @@ def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
 
-    CORS(app, resources={r"/api/*": {"origins": "*", "methods": ["GET", "POST", "PUT", "DELETE"]}})
+    CORS(app, origins=["https://campuscareer-frontend-production.up.railway.app"])
 
     db.init_app(app)
     migrate.init_app(app, db)
