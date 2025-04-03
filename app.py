@@ -3,7 +3,7 @@ from config import Config
 from extensions import db, migrate, bcrypt
 from flask_cors import CORS
 from routes import auth_bp, resource_bp  # Import both blueprints
-from routes import resource_bp, todo_bp
+from routes import todo_bp
 
 
 
