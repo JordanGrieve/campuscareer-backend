@@ -391,7 +391,7 @@ def delete_todo(todo_id):
 
 
 # Add a new todo
-@todo_bp.route('api//todos', methods=['POST'])
+@todo_bp.route('/todos', methods=['POST'])
 def add_todo():
 
     print("🛠️ To-Do POST endpoint was hit")
