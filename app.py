@@ -15,6 +15,7 @@ def create_app():
     CORS(app, resources={r"/*": {"origins": "https://campuscareer-frontend-production.up.railway.app"}}, supports_credentials=True)
 
 
+
     db.init_app(app)
     migrate.init_app(app, db)
     bcrypt.init_app(app)
