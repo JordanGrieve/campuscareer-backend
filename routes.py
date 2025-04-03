@@ -391,7 +391,7 @@ def delete_todo(todo_id):
 
 
 # Add a new todo
-@todo_bp.route('/todos', methods=['POST'])
+@todo_bp.route('api//todos', methods=['POST'])
 def add_todo():
 
     print("🛠️ To-Do POST endpoint was hit")
@@ -469,7 +469,7 @@ def create_project():
         return jsonify({"error": "Failed to create project", "details": str(e)}), 500
 
 #Add job tracking
-@resource_bp.route('/job_tracking', methods=['POST'])
+@resource_bp.route('/api/job_tracking', methods=['POST'])
 def create_job():
     data = request.get_json()
     print("DEBUG - Incoming job tracking data:", data)  # <-- ADD THIS LINE
