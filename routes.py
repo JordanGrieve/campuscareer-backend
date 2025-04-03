@@ -393,6 +393,10 @@ def delete_todo(todo_id):
 # Add a new todo
 @todo_bp.route('/api/todos', methods=['POST'])
 def add_todo():
+
+    print(">>> /api/todos POST endpoint hit")
+
+
     data = request.get_json()
     title = data.get('title')
     due_date = data.get('due_date')
