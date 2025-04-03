@@ -92,7 +92,7 @@ def get_job_tracking():
         for job in jobs
     ]), 200
 
-@resource_bp.route("/api/job_tracking/<int:job_id>/responded", methods=["PUT"])
+@resource_bp.route("/job_tracking/<int:job_id>/responded", methods=["PUT"])
 def mark_job_as_responded(job_id):
     job = JobTracking.query.get(job_id)
     if not job:
@@ -103,7 +103,7 @@ def mark_job_as_responded(job_id):
     return jsonify({"message": "Job marked as responded"}), 200
 
 
-@resource_bp.route("/api/job_tracking/<int:job_id>", methods=["DELETE"])
+@resource_bp.route("/job_tracking/<int:job_id>", methods=["DELETE"])
 def delete_job(job_id):
     job = JobTracking.query.get(job_id)
     if not job:
@@ -118,7 +118,7 @@ def delete_job(job_id):
         return jsonify({"error": "Failed to delete job", "details": str(e)}), 500
 
 
-@resource_bp.route("/api/job_tracking/<int:job_id>", methods=["PUT"])
+@resource_bp.route("/job_tracking/<int:job_id>", methods=["PUT"])
 def update_job_tracking(job_id):
     data = request.get_json()
     job = JobTracking.query.get(job_id)
@@ -138,7 +138,7 @@ def update_job_tracking(job_id):
         return jsonify({"error": "Failed to update job tracking", "details": str(e)}), 500
 
 # Create a new post
-@resource_bp.route('/api/posts', methods=['POST'])
+@resource_bp.route('/posts', methods=['POST'])
 def create_post():
     data = request.get_json()
     user_id = data.get("user_id")
@@ -170,7 +170,7 @@ def get_user(user_id):
     else:
         return jsonify({"error": "User not found"}), 404
 
-@resource_bp.route('/api/posts', methods=['GET'])
+@resource_bp.route('/posts', methods=['GET'])
 def get_all_posts():
     try:
         posts = Post.query.order_by(Post.created_at.desc()).all()
@@ -189,7 +189,7 @@ def get_all_posts():
         return jsonify({"error": "Failed to fetch posts", "details": str(e)}), 500
 
 # Fetch a single post with its replies
-@resource_bp.route('/api/posts/<int:post_id>', methods=['GET'])
+@resource_bp.route('/posts/<int:post_id>', methods=['GET'])
 def get_post_with_replies(post_id):
     try:
         post = Post.query.get(post_id)
@@ -219,7 +219,7 @@ def get_post_with_replies(post_id):
         return jsonify({"error": "Failed to fetch post", "details": str(e)}), 500
 
 # Add a reply to a post
-@resource_bp.route('/api/posts/<int:post_id>/replies', methods=['POST'])
+@resource_bp.route('/posts/<int:post_id>/replies', methods=['POST'])
 def add_reply(post_id):
     data = request.get_json()
     user_id = data.get("user_id")
@@ -341,7 +341,7 @@ def get_todos():
         for todo in todos
     ])
 
-@todo_bp.route('/api/todos/<int:todo_id>/done', methods=['PUT'])
+@todo_bp.route('/todos/<int:todo_id>/done', methods=['PUT'])
 def mark_todo_as_done(todo_id):
     todo = ToDo.query.get(todo_id)
     if not todo:
@@ -425,7 +425,7 @@ def add_todo():
 
 
 # Update todo status
-@todo_bp.route('/api/todos/<int:todo_id>', methods=['PUT'])
+@todo_bp.route('/todos/<int:todo_id>', methods=['PUT'])
 def update_todo_status(todo_id):
     try:
         todo = ToDo.query.get(todo_id)
