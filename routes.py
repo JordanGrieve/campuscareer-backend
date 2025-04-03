@@ -565,7 +565,7 @@ def get_project_stats(user_id):
     })
 
 #Satisfaction Component
-@resource_bp.route('/api/satisfaction/<int:user_id>', methods=['GET'])
+@resource_bp.route('/satisfaction/<int:user_id>', methods=['GET'])
 def get_satisfaction(user_id):
     projects = Project.query.filter_by(user_id=user_id).all()
     total = len(projects)
