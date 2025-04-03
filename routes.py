@@ -325,7 +325,7 @@ def get_layout(user_id):
 
 
 
-@todo_bp.route('/api/todos', methods=['GET'])
+@todo_bp.route('/todos', methods=['GET'])
 def get_todos():
     user_id = request.args.get('user_id')
     todos = ToDo.query.filter_by(user_id=user_id, is_done=0).all()
