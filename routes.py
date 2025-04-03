@@ -74,7 +74,7 @@ def save_layout():
     return jsonify({"message": "Layout saved successfully"}), 200
 
 
-@resource_bp.route("/api/job_tracking", methods=["GET"])
+@resource_bp.route("/job_tracking", methods=["GET"])
 def get_job_tracking():
     print("📥 Received GET request to /api/job_tracking")
     user_id = request.args.get("user_id")
