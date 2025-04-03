@@ -239,7 +239,7 @@ def add_reply(post_id):
 ### PROJECT ROUTES ###
 
 # Fetch all projects
-@auth_bp.route('/api/projects', methods=['GET'])
+@resource_bp.route('/projects', methods=['GET'])
 def get_projects():
     user_id = request.args.get('user_id')
     if not user_id:
@@ -259,7 +259,7 @@ def get_projects():
         for project in projects
     ]), 200
 
-@auth_bp.route('/api/projects/<int:project_id>/complete', methods=['PUT'])
+@resource_bp.route('/projects/<int:project_id>/complete', methods=['PUT'])
 def complete_project(project_id):
     project = Project.query.get(project_id)
     if not project:
@@ -276,7 +276,7 @@ def complete_project(project_id):
 
 
 # Update a project
-@auth_bp.route('/api/projects/<int:project_id>', methods=['PUT'])
+@resource_bp.route('/projects/<int:project_id>', methods=['PUT'])
 def update_project(project_id):
     data = request.get_json()
     project = Project.query.get(project_id)
@@ -298,7 +298,7 @@ def update_project(project_id):
 
 
     
-@auth_bp.route('/api/projects/<int:project_id>', methods=['DELETE'])
+@resource_bp.route('/projects/<int:project_id>', methods=['DELETE'])
 def delete_project(project_id):
     try:
         project = Project.query.get(project_id)
@@ -353,7 +353,7 @@ def mark_todo_as_done(todo_id):
 
 
 
-@auth_bp.route("/api/todos/<int:todo_id>", methods=["PUT"])
+@todo_bp.route("/todos/<int:todo_id>", methods=["PUT"])
 def update_todo(todo_id):
     data = request.get_json()
     todo = ToDo.query.get(todo_id)
@@ -374,7 +374,7 @@ def update_todo(todo_id):
         return jsonify({"error": "Failed to update To-Do item", "details": str(e)}), 500
 
 
-@auth_bp.route("/api/todos/<int:todo_id>", methods=["DELETE"])
+@todo_bp.route("/todos/<int:todo_id>", methods=["DELETE"])
 def delete_todo(todo_id):
     todo = ToDo.query.get(todo_id)
 
@@ -434,7 +434,7 @@ def update_todo_status(todo_id):
         return jsonify({"error": "Failed to update ToDo", "details": str(e)}), 500
     
 
-@auth_bp.route('/api/projects', methods=['POST'])
+@resource_bp.route('/projects', methods=['POST'])
 def create_project():
     data = request.get_json()
     user_id = data.get('user_id')
@@ -464,7 +464,7 @@ def create_project():
         return jsonify({"error": "Failed to create project", "details": str(e)}), 500
 
 #Add job tracking
-@auth_bp.route('/api/job_tracking', methods=['POST'])
+@resource_bp.route('/job_tracking', methods=['POST'])
 def create_job():
     data = request.get_json()
     print("DEBUG - Incoming job tracking data:", data)  # <-- ADD THIS LINE
