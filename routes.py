@@ -11,8 +11,7 @@ from datetime import datetime
 # Define the Blueprints
 auth_bp = Blueprint('auth', __name__)
 resource_bp = Blueprint('resource', __name__, url_prefix="/api")
-todo_bp = Blueprint('todo', __name__, url_prefix="/api")
-todo_bp = Blueprint("todo_bp", __name__), url_prefix="/api"  # Create a Blueprint
+todo_bp = Blueprint('todo', __name__, url_prefix="/api") 
 
 
 ### AUTH ROUTES ###
