@@ -76,6 +76,7 @@ def save_layout():
 
 @resource_bp.route("/api/job_tracking", methods=["GET"])
 def get_job_tracking():
+    print("📥 Received GET request to /api/job_tracking")
     user_id = request.args.get("user_id")
     if not user_id:
         return jsonify({"error": "Missing user_id"}), 400
