@@ -497,7 +497,7 @@ def create_job():
 
 #Components
 #Job Tracking
-@resource_bp.route('/api/job_tracking/stats/<int:user_id>', methods=['GET'])
+@resource_bp.route('/job_tracking/stats/<int:user_id>', methods=['GET'])
 def get_job_tracking_stats(user_id):
     job_entries = JobTracking.query.filter_by(user_id=user_id).all()
 
