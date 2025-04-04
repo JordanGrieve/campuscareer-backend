@@ -516,54 +516,55 @@ def get_job_tracking_stats(user_id):
 #Project Overview
 @resource_bp.route('/projects/stats/<int:user_id>', methods=['GET'])
 def get_project_stats(user_id):
-    projects = Project.query.filter_by(user_id=user_id).all()
-    now = datetime.now()
-    current_year = now.year
-    current_month = now.month
+    try:
+        print(f"📊 Fetching project stats for user_id: {user_id}")
+        projects = Project.query.filter_by(user_id=user_id).all()
+        print(f"🧠 Found {len(projects)} projects")
+
+        now = datetime.now()
+        current_year = now.year
+        current_month = now.month
+
+        # WEEKLY
+        weekly_counts = defaultdict(int)
+        for project in projects:
+            if project.due_date:
+                print(f"🔎 Checking due_date: {project.due_date}")
+                if project.due_date.month == current_month and project.due_date.year == current_year:
+                    week_of_month = (project.due_date.day - 1) // 7 + 1
+                    weekly_counts[f"Week {week_of_month}"] += 1
+        weekly_data = [{"label": f"Week {i}", "value": weekly_counts.get(f"Week {i}", 0)} for i in range(1, 5)]
+
+        # MONTHLY
+        month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                       "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        monthly_counts = defaultdict(int)
+        for project in projects:
+            if project.due_date and project.due_date.year == current_year:
+                month_index = project.due_date.month - 1
+                month_name = month_names[month_index]
+                monthly_counts[month_name] += 1
+        monthly_data = [{"label": name, "value": monthly_counts.get(name, 0)} for name in month_names]
+
+        # YEARLY
+        yearly_counts = defaultdict(int)
+        for project in projects:
+            if project.due_date:
+                year = project.due_date.year
+                yearly_counts[year] += 1
+        yearly_data = [{"label": str(year), "value": count} for year, count in sorted(yearly_counts.items())]
+
+        print("✅ Successfully built all chart data.")
+        return jsonify({
+            "weekly": weekly_data,
+            "monthly": monthly_data,
+            "yearly": yearly_data
+        }), 200
+
+    except Exception as e:
+        print("🚨 Error in get_project_stats:", str(e))
+        return jsonify({"error": "Internal Server Error", "details": str(e)}), 500
     
-
-    # ----------------------------
-    # WEEKLY LOGIC (Current Month)
-    # ----------------------------
-    weekly_counts = defaultdict(int)
-    for project in projects:
-        if project.due_date.month == current_month and project.due_date.year == current_year:
-            week_of_month = (project.due_date.day - 1) // 7 + 1
-            week_label = f"Week {week_of_month}"
-            weekly_counts[week_label] += 1
-    weekly_data = [{"label": f"Week {i}", "value": weekly_counts.get(f"Week {i}", 0)} for i in range(1, 5)]
-
-    # ----------------------------
-    # MONTHLY LOGIC (Whole Year)
-    # ----------------------------
-    month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
-                   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-    monthly_counts = defaultdict(int)
-    for project in projects:
-        if project.due_date.year == current_year:
-            month_index = project.due_date.month - 1
-            month_name = month_names[month_index]
-            monthly_counts[month_name] += 1
-    monthly_data = [{"label": name, "value": monthly_counts.get(name, 0)} for name in month_names]
-
-
-    # ----------------------------
-    # YEARLY LOGIC (All Years)
-    # ----------------------------
-    yearly_counts = defaultdict(int)
-    for project in projects:
-        year = project.due_date.year
-        yearly_counts[year] += 1
-
-    # Convert to list of dicts sorted by year
-    yearly_data = [{"label": str(year), "value": count} for year, count in sorted(yearly_counts.items())]
-
-    return jsonify({
-        "weekly": weekly_data,
-        "monthly": monthly_data,
-        "yearly": yearly_data
-    })
-
 #Satisfaction Component
 @resource_bp.route('/satisfaction/<int:user_id>', methods=['GET'])
 def get_satisfaction(user_id):
