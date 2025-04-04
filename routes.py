@@ -4,6 +4,7 @@ from models import User, Layout, Project, Post, Reply, JobTracking, ToDo  # Impo
 from extensions import db, bcrypt
 from collections import defaultdict
 from datetime import datetime
+import json
 
 
 
@@ -35,10 +36,15 @@ def register():
         db.session.add(new_user)
         db.session.commit()
 
-        # ✅ Add default layout for new user
+        # ✅ Add default layout with widget visibility
         default_layout = Layout(
             user_id=new_user.id,
-            layout_config='{"widgets": ["JobTracking", "SatisfactionGauge", "ProjectChart"]}'
+            layout_config=json.dumps({
+                "welcome": True,
+                "jobTracking": True,
+                "satisfactionGauge": True,
+                "projectsOverviewChart": True
+            })
         )
         db.session.add(default_layout)
         db.session.commit()
@@ -47,6 +53,7 @@ def register():
     except Exception as e:
         db.session.rollback()
         return jsonify({"error": "Failed to create user", "details": str(e)}), 500
+
 
 # Login endpoint
 @auth_bp.route('/login', methods=['POST'])
