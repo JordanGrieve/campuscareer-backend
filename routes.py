@@ -514,7 +514,7 @@ def get_job_tracking_stats(user_id):
     })
 
 #Project Overview
-@resource_bp.route('/api/projects/stats/<int:user_id>', methods=['GET'])
+@resource_bp.route('/projects/stats/<int:user_id>', methods=['GET'])
 def get_project_stats(user_id):
     projects = Project.query.filter_by(user_id=user_id).all()
     now = datetime.now()
