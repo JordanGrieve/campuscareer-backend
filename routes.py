@@ -34,6 +34,15 @@ def register():
         new_user = User(name=name, email=email, password=password)
         db.session.add(new_user)
         db.session.commit()
+
+        # ✅ Add default layout for new user
+        default_layout = Layout(
+            user_id=new_user.id,
+            layout_config='{"widgets": ["JobTracking", "SatisfactionGauge", "ProjectChart"]}'
+        )
+        db.session.add(default_layout)
+        db.session.commit()
+
         return jsonify({"message": "User created successfully", "user_id": new_user.id}), 201
     except Exception as e:
         db.session.rollback()
