@@ -503,7 +503,6 @@ def get_job_tracking_stats(user_id):
     total_jobs = len(job_entries)
     responded_jobs = sum(1 for job in job_entries if job.responded)
 
-    # Optional: You can use your own formula for total score
     total_score = round((responded_jobs / total_jobs) * 10, 1) if total_jobs else 0
 
     return jsonify({

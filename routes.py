@@ -36,7 +36,7 @@ def register():
         db.session.add(new_user)
         db.session.commit()
 
-        # ✅ Add default layout with widget visibility
+        # Add default layout with widget visibility
         default_layout = Layout(
             user_id=new_user.id,
             layout_config=json.dumps({

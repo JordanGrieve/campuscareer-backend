@@ -1,4 +1,3 @@
-# models.py
 from extensions import db, bcrypt
 from datetime import datetime
 
@@ -12,7 +11,7 @@ class User(db.Model):
     def __init__(self, name, email, password):
         self.name = name
         self.email = email
-        self.password = password  # This uses the password property
+        self.password = password  
 
     @property
     def password(self):
@@ -30,9 +29,9 @@ class Layout(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)  # Link to the User table
-    layout_config = db.Column(db.Text, nullable=False)  # Store layout as JSON or similar
+    layout_config = db.Column(db.Text, nullable=False)  # Store layout as JSON
 
-    user = db.relationship('User', backref=db.backref('layout', uselist=False))  # One-to-one relationship with User
+    user = db.relationship('User', backref=db.backref('layout', uselist=False))  
 
 class Project(db.Model):
     __tablename__ = 'projects'
@@ -40,15 +39,15 @@ class Project(db.Model):
     project_id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)  # Foreign key added
     project_name = db.Column(db.String(255), nullable=False)
-    category = db.Column(db.String(255), nullable=False)  # New category field
-    members = db.Column(db.JSON, nullable=False)  # JSON field for members
+    category = db.Column(db.String(255), nullable=False)  
+    members = db.Column(db.JSON, nullable=False)  
     completion_percentage = db.Column(db.Integer, nullable=False, default=0)
     status = db.Column(db.String(255), nullable=False, default='Pending')
     created_at = db.Column(db.DateTime, default=db.func.now())
     updated_at = db.Column(db.DateTime, default=db.func.now(), onupdate=db.func.now())
     due_date = db.Column(db.Date, nullable=True)
 
-    user = db.relationship('User', backref='projects')  # Relationship with User model
+    user = db.relationship('User', backref='projects') 
 
 
 class Post(db.Model):
@@ -60,7 +59,6 @@ class Post(db.Model):
     description = db.Column(db.Text, nullable=False)
     created_at = db.Column(db.DateTime, server_default=db.func.now(), nullable=False)
 
-    # Relationship to access the replies for this post
     replies = db.relationship('Reply', backref='post', cascade='all, delete-orphan', lazy=True)
 
 class Reply(db.Model):
@@ -85,8 +83,8 @@ class JobTracking(db.Model):
 class ToDo(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(255), nullable=False)
-    due_date = db.Column(db.DateTime, nullable=False)  # Due date for the task
-    category = db.Column(db.String(50), nullable=False)  # e.g., payment, time, coding
-    created_date = db.Column(db.DateTime, default=datetime.utcnow)  # Timestamp when created
+    due_date = db.Column(db.DateTime, nullable=False)  
+    category = db.Column(db.String(50), nullable=False)  
+    created_date = db.Column(db.DateTime, default=datetime.utcnow)  
     is_done = db.Column(db.Boolean, default=False, nullable=False)
-    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)  # Link to User
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)  
