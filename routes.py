@@ -1,6 +1,5 @@
-# routes.py
 from flask import Blueprint, request, jsonify
-from models import User, Layout, Project, Post, Reply, JobTracking, ToDo  # Import required models
+from models import User, Layout, Project, Post, Reply, JobTracking, ToDo  
 from extensions import db, bcrypt
 from collections import defaultdict
 from datetime import datetime
@@ -363,7 +362,7 @@ def mark_todo_as_done(todo_id):
     if not todo:
         return jsonify({"error": "To-Do item not found"}), 404
 
-    todo.is_done = 1  # Mark as done
+    todo.is_done = 1 
     db.session.commit()
     
     return jsonify({"message": "Task marked as done"}), 200
@@ -463,7 +462,7 @@ def create_project():
     project_name = data.get('project_name')
     completion_percentage = data.get('completion_percentage', 0)
     category = data.get('category')
-    members = len(data.get('members', []))  # Calculate number of members
+    members = len(data.get('members', []))  
     due_date = data.get('due_date')
 
     if not user_id or not project_name:
@@ -475,7 +474,7 @@ def create_project():
             project_name=project_name,
             completion_percentage=completion_percentage,
             category=category,
-            members=members,  # Store as a number
+            members=members, 
             due_date=datetime.strptime(due_date, '%Y-%m-%d') if due_date else None
         )
         db.session.add(new_project)
@@ -489,7 +488,7 @@ def create_project():
 @resource_bp.route('/job_tracking', methods=['POST'])
 def create_job():
     data = request.get_json()
-    print("DEBUG - Incoming job tracking data:", data)  # <-- ADD THIS LINE
+    print("DEBUG - Incoming job tracking data:", data)  
 
     job_title = data.get('job_title')
     applied_date = data.get('applied_date')
@@ -520,7 +519,6 @@ def get_job_tracking_stats(user_id):
     total_jobs = len(job_entries)
     responded_jobs = sum(1 for job in job_entries if job.responded)
 
-    # Optional: You can use your own formula for total score
     total_score = round((responded_jobs / total_jobs) * 10, 1) if total_jobs else 0
 
     return jsonify({
